@@ -46,6 +46,12 @@ function setMenu(open){
 if (menuBtn){
   menuBtn.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
   $$("#drawer a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  var subBtn = $("#subBtn"), sub = $("#subList");
+  if (subBtn) subBtn.addEventListener("click", function(){
+    var open = subBtn.getAttribute("aria-expanded") !== "true";
+    subBtn.setAttribute("aria-expanded", open);
+    sub.classList.toggle("open", open);
+  });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
 }
 

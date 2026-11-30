@@ -15,7 +15,7 @@ button{font:inherit;color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px}.skip:focus{left:8px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
-h1,h2,h3,.logo b,.where dd,.quote p,.acc summary,.facts b,.drawer a.dl,.about .role{-webkit-text-stroke:.014em currentColor}
+h1,h2,h3,.logo b,.where dd,.quote p,.acc summary,.facts b,.drawer .dl,.about .role{-webkit-text-stroke:.014em currentColor}
 h1{font-size:clamp(46px,11vw,84px)} h2{font-size:clamp(36px,7.6vw,58px)} h3{font-size:clamp(24px,5vw,30px)}
 em{font-style:normal;color:var(--brown)}
 .sec.dark em{color:var(--taupe)}
@@ -60,9 +60,19 @@ p{margin:0}
 .header .cta{justify-self:end;display:none}
 .drawer{position:fixed;inset:0;z-index:55;background:var(--off);padding:104px var(--pad) 32px;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s var(--ease),visibility 0s linear .5s;overflow:auto}
 .menu-open .drawer{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s var(--ease)}
-.drawer a.dl{font-family:var(--serif);font-size:23px;line-height:1.7;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.menu-open .drawer a.dl{opacity:1;transform:none}
-.drawer .sep{height:1px;background:var(--line);margin:18px 0}
+.drawer .dl{font-family:var(--serif);font-size:23px;line-height:1.7;opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.menu-open .drawer .dl{opacity:1;transform:none}
+.drawer > *{width:100%;max-width:calc(var(--max) - 2 * var(--pad));margin-left:auto;margin-right:auto}
+.dsub{display:flex;align-items:center;gap:16px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit}
+.dsub svg{width:26px;height:10px;flex:none;transition:transform .45s var(--ease)}
+.dsub[aria-expanded="true"] svg{transform:rotate(90deg)}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.sub > div{overflow:hidden;display:flex;flex-direction:column;padding-left:2px}
+.sub.open{grid-template-rows:1fr}
+.sub a{font-size:16px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line)}
+.sub a:first-child{margin-top:8px}
+.sub a:last-child{margin-bottom:14px}
+.sub a:hover{color:var(--ink)}
 .drawer .btn{margin-top:auto}
 .drawer .dfoot{margin-top:16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-align:center}
 
