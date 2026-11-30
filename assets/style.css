@@ -142,7 +142,8 @@ p{margin:0}
 /* depoimentos */
 .google{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
 .google .score{font-family:var(--serif);font-size:46px;line-height:1}
-.google p{font-size:13.5px;color:var(--ink-2)}
+.google p{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.stars{color:var(--brown);letter-spacing:.18em;font-size:13px}
 .google .arrow{margin-left:auto;color:var(--brown)}
 .quotes{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
 .quotes::-webkit-scrollbar{display:none}
