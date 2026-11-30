@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.drafernandaagostini.com.br/sitemap.xml
