@@ -1,0 +1,140 @@
+/* ===== CONFIGURAÇÃO ===== */
+var WHATSAPP = "5566996014364";   // (66) 99601-4364
+var META_PIXEL_ID = "";           // preencher com o ID do Meta Pixel
+var GA_ID = "";                   // preencher com o ID do Google Analytics (G-XXXXXXX)
+
+/* Casos de resultados: trocar before/after pelos caminhos das fotos reais autorizadas */
+var CASES = [
+  { cat:"Full Face", title:"Rejuvenescimento Full Face", text:"Sustentação e identidade facial preservada.", before:"", after:"" },
+  { cat:"Rejuvenescimento", title:"[Título do caso]", text:"[Uma linha sobre o caso]", before:"", after:"" },
+  { cat:"Embelezamento", title:"[Título do caso]", text:"[Uma linha sobre o caso]", before:"", after:"" },
+  { cat:"Masculino", title:"[Título do caso]", text:"[Uma linha sobre o caso]", before:"", after:"" }
+];
+
+(function(){
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* WhatsApp */
+var selected = [];
+var BASE = "Olá! Vim pelo site e gostaria de agendar minha experiência.";
+function joinPt(a){ return a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " e " + a[a.length-1]; }
+function compose(){ return selected.length ? BASE + " Gostaria de realçar: " + joinPt(selected) + "." : BASE; }
+function refresh(){
+  $$(".js-wa").forEach(function(el){
+    var m = el.getAttribute("data-msg") || compose();
+    el.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+    el.target = "_blank"; el.rel = "noopener";
+  });
+}
+document.addEventListener("click", function(e){
+  if (!e.target.closest(".js-wa")) return;
+  if (window.fbq) fbq("track", "Contact");
+  if (window.gtag) gtag("event", "whatsapp_click");
+});
+
+requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
+
+/* menu */
+var menuBtn = $("#menuBtn");
+function setMenu(open){
+  document.body.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+if (menuBtn){
+  menuBtn.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
+  $$("#drawer a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+}
+
+/* cabeçalho e botão fixo */
+var header = $("#header"), dock = $("#dock"), first = $("[data-first]"), last = $(".final");
+function onScroll(){
+  if (header) header.classList.toggle("solid", scrollY > 10);
+  if (dock && first){
+    var past = first.getBoundingClientRect().bottom < 80;
+    var end = last && last.getBoundingClientRect().top < innerHeight * .85;
+    dock.classList.toggle("show", past && !end);
+  }
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* resultados */
+var chips = $("#chips");
+if (chips){
+  var cats = CASES.map(function(c){ return c.cat; }).filter(function(c,i,a){ return a.indexOf(c) === i; });
+  var ci = 0, ki = 0;
+  var list = function(){ return CASES.filter(function(c){ return c.cat === cats[ci]; }); };
+  var side = function(src, label){ return src ? '<img src="' + src + '" alt="' + label + '" loading="lazy" style="width:100%;height:100%;object-fit:cover">' : '<div class="ph"><span>Foto real · ' + label.toLowerCase() + '</span></div>'; };
+  var render = function(){
+    var l = list(), c = l[ki];
+    $("#beforeSide").innerHTML = side(c.before, "Antes");
+    $("#afterSide").innerHTML = side(c.after, "Depois");
+    $("#caseTitle").textContent = c.title; $("#caseText").textContent = c.text;
+    $("#prevCase").disabled = $("#nextCase").disabled = l.length < 2;
+  };
+  cats.forEach(function(cat, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.setAttribute("role","tab"); b.setAttribute("aria-selected", i === 0); b.textContent = cat;
+    b.addEventListener("click", function(){ ci = i; ki = 0; $$(".chip").forEach(function(x, j){ x.setAttribute("aria-selected", j === i); }); render(); });
+    chips.appendChild(b);
+  });
+  $("#prevCase").addEventListener("click", function(){ var n = list().length; ki = (ki - 1 + n) % n; render(); });
+  $("#nextCase").addEventListener("click", function(){ var n = list().length; ki = (ki + 1) % n; render(); });
+  var cmp = $("#cmp"), box = $("#compare");
+  cmp.addEventListener("input", function(){ box.style.setProperty("--pos", cmp.value + "%"); });
+  render();
+}
+
+/* objetivos */
+var msg = $("#msgText");
+function renderGoals(){
+  if (msg){
+    msg.style.opacity = .3;
+    setTimeout(function(){ msg.textContent = compose(); msg.style.opacity = 1; }, reduce ? 0 : 150);
+  }
+  $$(".goal").forEach(function(g){ g.setAttribute("aria-pressed", selected.indexOf(g.dataset.goal) > -1); });
+  refresh();
+}
+$$(".goal").forEach(function(g){
+  g.addEventListener("click", function(){
+    var i = selected.indexOf(g.dataset.goal);
+    if (i > -1) selected.splice(i, 1); else selected.push(g.dataset.goal);
+    renderGoals();
+  });
+});
+
+/* revelação */
+var rvs = $$(".rv");
+if (reduce || !("IntersectionObserver" in window)) rvs.forEach(function(el){ el.classList.add("in"); });
+else {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -6% 0px", threshold:.05});
+  rvs.forEach(function(el){ io.observe(el); });
+}
+
+/* medição só com consentimento (LGPD) */
+function track(){
+  if (META_PIXEL_ID){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", META_PIXEL_ID); fbq("track", "PageView");
+  }
+  if (GA_ID){
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", GA_ID);
+  }
+}
+var consent = $("#consent");
+function getC(){ try { return localStorage.getItem("fa_consent"); } catch(e){ return null; } }
+function setC(v){ try { localStorage.setItem("fa_consent", v); } catch(e){} }
+if (consent){
+  if (META_PIXEL_ID || GA_ID){ var c = getC(); if (c === "yes") track(); else if (!c) consent.classList.add("show"); }
+  $("#cYes").addEventListener("click", function(){ setC("yes"); consent.classList.remove("show"); track(); });
+  $("#cNo").addEventListener("click", function(){ setC("no"); consent.classList.remove("show"); });
+  var pl = $("#privLink"); if (pl) pl.addEventListener("click", function(e){ e.preventDefault(); consent.classList.add("show"); });
+}
+
+renderGoals();
+})();
