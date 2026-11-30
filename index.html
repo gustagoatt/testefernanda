@@ -19,7 +19,7 @@
 <link rel="preload" as="image" href="img/fernanda-agostini.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -34,7 +34,6 @@
 <nav class="drawer" id="drawer" aria-label="Menu">
   <a class="dl" href="tratamentos/harmonizacao-facial/">Harmonização facial</a><a class="dl" href="tratamentos/gerenciamento-do-envelhecimento/">Gerenciamento do envelhecimento</a><a class="dl" href="tratamentos/regeneracao-da-pele/">Regeneração e qualidade de pele</a><a class="dl" href="tratamentos/harmonizacao-corporal/">Harmonização corporal</a>
   <span class="sep"></span>
-  <a class="dl" href="#resultados">Resultados</a>
   <a class="dl" href="#sobre">Sobre a Dra. Fernanda</a>
   <a class="dl" href="#visite">Visite a clínica</a>
   <a class="btn js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agende sua experiência</a>
@@ -60,30 +59,6 @@
   </ul>
 </section>
 
-<section class="sec tint" id="resultados" aria-labelledby="t-res">
-  <!-- Casos: trocar no array CASES em assets/site.js pelas fotos reais autorizadas -->
-  <div class="wrap res">
-    <div class="rv">
-      <div class="chips" role="tablist" aria-label="Categorias" id="chips"></div>
-      <div class="compare" id="compare">
-        <span class="tag l">Antes</span><span class="tag r">Depois</span>
-        <div class="side" id="beforeSide"></div>
-        <div class="side after" id="afterSide"></div>
-        <span class="handle" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="50" id="cmp" aria-label="Arraste para comparar antes e depois">
-      </div>
-    </div>
-    <div class="rv">
-      <p class="eyebrow">Resultados reais</p>
-      <h2 id="t-res" style="margin-top:14px">Naturalidade que <em>respeita</em> a sua essência</h2>
-      <div class="case" aria-live="polite">
-        <div><h3 id="caseTitle"></h3><p id="caseText"></p></div>
-        <div class="case-nav"><button type="button" id="prevCase" aria-label="Caso anterior">←</button><button type="button" id="nextCase" aria-label="Próximo caso">→</button></div>
-      </div>
-      <p class="note">Resultados individuais, publicados com autorização das pacientes.</p>
-    </div>
-  </div>
-</section>
 
 <section class="sec" id="sobre" aria-labelledby="t-sobre">
   <div class="wrap about">
@@ -132,56 +107,19 @@
   </div>
 </section>
 
-<section class="sec tint" id="objetivos" aria-labelledby="t-obj">
-  <div class="wrap goals">
-    <div class="rv">
-      <p class="eyebrow">Planeje seu tratamento</p>
-      <h2 id="t-obj" style="margin:14px 0 30px">O que você gostaria de <em>realçar?</em></h2>
-      <div class="goal-list">
-        <button type="button" class="goal" aria-pressed="false" data-goal="contorno do rosto">Contorno do rosto</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="lábios">Lábios</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="linhas de expressão">Linhas de expressão</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="olhar descansado">Olhar descansado</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="firmeza e sustentação">Firmeza</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="qualidade da pele">Pele</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="harmonização corporal">Corpo</button>
-        <button type="button" class="goal" aria-pressed="false" data-goal="uma avaliação completa">Não sei por onde começar</button>
-      </div>
-    </div>
-    <div class="msg rv" aria-live="polite">
-      <p class="eyebrow" style="margin-bottom:12px">Sua mensagem</p>
-      <p id="msgText"></p>
-      <a class="btn js-wa" href="#">Enviar pelo WhatsApp</a>
-    </div>
-  </div>
-</section>
 
-<section class="sec" id="visite" aria-labelledby="t-vis">
-  <div class="wrap visit">
-    <div class="place rv">
-      <p class="eyebrow">Visite a clínica</p>
-      <h2 id="t-vis" style="margin:14px 0 30px">Primavera do Leste</h2>
-      <!-- PREENCHER com os dados confirmados pela clínica -->
-      <dl>
-        <div><dt>Endereço</dt><dd class="todo">[Rua, número, bairro]</dd></div>
-        <div><dt>Horários</dt><dd class="todo">[Dias e horários]</dd></div>
-        <div><dt>Atendemos</dt><dd class="todo">[Cidades atendidas]</dd></div>
-      </dl>
-      <a class="arrow" href="https://www.google.com/maps/search/Cl%C3%ADnica+Fernanda+Agostini+Primavera+do+Leste" target="_blank" rel="noopener">Abrir no mapa <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
-    </div>
-    <div class="acc rv" style="margin-top:0">
-      <details><summary>Vou ficar com aparência artificial?<i aria-hidden="true"></i></summary><div class="in">Não. O plano parte das suas proporções e do que você quer preservar.</div></details>
-      <details><summary>Quanto custa?<i aria-hidden="true"></i></summary><div class="in">Depende do seu plano. O investimento é apresentado depois da avaliação.</div></details>
-      <details><summary>Quanto tempo dura?<i aria-hidden="true"></i></summary><div class="in">Varia conforme o procedimento e o seu organismo. Faz parte da explicação do seu plano.</div></details>
-      <details><summary>Venho de outra cidade<i aria-hidden="true"></i></summary><div class="in">Fale pelo WhatsApp para combinar o melhor horário e receber as orientações.</div></details>
-    </div>
-  </div>
-</section>
 
-<section class="final" aria-labelledby="t-final">
+<section class="final" id="visite" aria-labelledby="t-final">
   <div class="wrap rv">
     <h2 id="t-final">Agende sua <em>experiência</em></h2>
-    <a class="btn js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Falar pelo WhatsApp</a>
+    <!-- PREENCHER com os dados confirmados pela clínica -->
+    <dl class="where">
+      <div><dt>Endereço</dt><dd class="todo">[Rua, número, bairro]<br>Primavera do Leste, MT</dd></div>
+      <div><dt>Horários</dt><dd class="todo">[Dias e horários]</dd></div>
+      <div><dt>Atendemos</dt><dd class="todo">[Cidades atendidas]</dd></div>
+    </dl>
+    <a class="btn js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agende pelo WhatsApp</a>
+    <p><a class="arrow map" href="https://www.google.com/maps/search/Cl%C3%ADnica+Fernanda+Agostini+Primavera+do+Leste" target="_blank" rel="noopener">Abrir no mapa <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></p>
   </div>
 </section>
 

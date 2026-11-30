@@ -2,7 +2,7 @@
 :root{
   --off:#F7F5F0; --sand:#EDE6DC; --sand-2:#E3D9CC; --taupe:#B6A18C; --brown:#685649;
   --ink:#252321; --ink-2:#6A625B; --line:#E0D7CB; --on-dark:#F3EEE7; --on-dark-2:#B5AA9E;
-  --serif:"Cormorant Garamond","Times New Roman",serif; --sans:"Jost",system-ui,-apple-system,sans-serif;
+  --serif:"Italiana","Times New Roman",serif; --sans:"Jost",system-ui,-apple-system,sans-serif;
   --pad:clamp(22px,6vw,64px); --max:1200px; --sec:clamp(96px,14vw,168px); --ease:cubic-bezier(.22,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -14,9 +14,10 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:1px solid var(--brown);outline-offset:4px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px}.skip:focus{left:8px}
-h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1.08}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12}
 h1{font-size:clamp(46px,11vw,84px)} h2{font-size:clamp(36px,7.6vw,58px)} h3{font-size:clamp(24px,5vw,30px)}
-em{font-style:italic}
+em{font-style:normal;color:var(--brown)}
+.sec.dark em{color:var(--taupe)}
 p{margin:0}
 .eyebrow{font-size:11px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--brown)}
 .muted{color:var(--ink-2)}
@@ -165,7 +166,11 @@ p{margin:0}
 
 /* final e rodapé */
 .final{text-align:center;padding:var(--sec) 0;background:var(--sand-2)}
-.final h2{max-width:12ch;margin:0 auto 34px}
+.final h2{max-width:12ch;margin:0 auto 40px}
+.where{margin:0 auto 40px;display:grid;gap:22px;max-width:760px}
+.where dt{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brown)}
+.where dd{margin:6px 0 0;font-family:var(--serif);font-size:20px;line-height:1.4}
+.final .map{margin-top:24px;color:var(--brown)}
 .final .btn{width:100%;max-width:340px}
 .footer{padding:52px 0 128px;font-size:13px;color:var(--ink-2)}
 .footer .top{display:grid;gap:24px;justify-items:start;padding-bottom:28px;border-bottom:1px solid var(--line)}
@@ -222,6 +227,7 @@ p{margin:0}
   .t-hero{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding-top:120px;max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
   .t-hero .ph,.t-hero .pic{max-height:78svh}
   .t-copy{padding:0}
+  .where{grid-template-columns:repeat(3,1fr)}
   .footer{padding-bottom:52px}
   .footer .top{grid-template-columns:1fr auto auto;align-items:start}
   .dock{display:none}
