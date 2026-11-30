@@ -232,14 +232,14 @@ p{margin:0}
   .header .wrap{height:88px}
   .menu-btn .lbl{display:inline}
   .header .cta{display:inline-flex;min-height:46px;padding:0 22px}
-  .hero{padding-top:88px;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  .hero .photo{position:absolute;right:0;top:88px;bottom:0;width:50vw;height:auto}
+  .hero{max-width:var(--max);margin:0 auto;padding:120px var(--pad) 56px;min-height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;column-gap:64px;overflow:visible}
+  .hero .photo{grid-column:2;grid-row:1;height:auto;min-height:540px}
   .hero h1{font-size:clamp(62px,6vw,92px);max-width:none}
-  .hero .copy{padding:0 var(--pad) 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));position:relative;z-index:2}
-  .tiles{position:relative;z-index:2;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) 0 0;align-self:end;margin-bottom:64px}
-  .tile{min-height:88px;padding:0 22px;border:1px solid rgba(224,215,203,.9);background:rgba(247,245,240,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero .copy{grid-column:1;grid-row:1;align-self:center;padding:0}
+  .tiles{grid-column:2;grid-row:1;align-self:end;position:relative;z-index:2;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:20px}
+  .tile{min-height:76px;padding:0 18px;font-size:15px;line-height:1.35;border:1px solid rgba(224,215,203,.9);background:rgba(247,245,240,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .tiles li:last-child .tile{border-bottom:1px solid rgba(224,215,203,.9)}
-  .tile:hover{background:rgba(247,245,240,.97);padding:0 26px}
+  .tile:hover{background:rgba(247,245,240,.97);padding:0 22px}
   .res{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
   .chips{margin:0 0 24px;padding:0;flex-wrap:wrap}
   .about{grid-template-columns:.85fr 1.15fr;gap:96px;align-items:center}
@@ -269,6 +269,6 @@ p{margin:0}
   .hero .photo img{transform:none}
 }
 @media (min-width:900px) and (max-width:1199px){
-  .tiles{grid-template-columns:1fr;gap:8px}
-  .tile{min-height:68px}
+  .tiles{padding:14px;gap:8px}
+  .tile{min-height:68px;padding:0 14px;font-size:14px}
 }
