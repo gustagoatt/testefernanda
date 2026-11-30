@@ -181,9 +181,9 @@ p{margin:0}
 .footer .legal{padding-top:20px;display:grid;gap:6px;font-size:12px}
 
 /* página de tratamento */
-.t-hero{padding-top:72px}
+.t-hero{padding-top:72px;padding-bottom:8px}
 .t-hero .ph,.t-hero .pic{aspect-ratio:4/5;max-height:62svh;width:100%}
-.t-copy{padding-top:40px}
+.t-copy{padding-top:56px}
 .t-copy h1{font-size:clamp(42px,10vw,76px);max-width:12ch;margin-top:14px}
 .t-copy .lead{margin-top:18px;color:var(--ink-2);max-width:40ch}
 .t-copy .btn{margin-top:30px;width:100%;max-width:340px}
@@ -230,9 +230,8 @@ p{margin:0}
   .goals{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
   .msg{margin-top:0;border-top:0;padding-top:0}
   .visit{grid-template-columns:1fr 1fr;gap:96px}
-  .t-hero{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding-top:120px;max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-  .t-hero .ph,.t-hero .pic{max-height:78svh}
-  .t-copy{padding:0}
+  .t-hero{padding-top:88px}
+  .t-copy{padding-top:110px}
   .folio{grid-template-columns:repeat(3,1fr);gap:12px}
   .where{grid-template-columns:repeat(3,1fr)}
   .footer{padding-bottom:52px}
