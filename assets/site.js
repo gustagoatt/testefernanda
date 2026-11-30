@@ -50,7 +50,7 @@ if (menuBtn){
 }
 
 /* cabeçalho e botão fixo */
-var header = $("#header"), dock = $("#dock"), first = $("[data-first]"), last = $(".final");
+var header = $("#header"), dock = $("#dock"), first = $("[data-first]"), last = $("[data-last]") || $(".final");
 function onScroll(){
   if (header) header.classList.toggle("solid", scrollY > 10);
   if (dock && first){
