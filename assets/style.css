@@ -616,3 +616,4 @@ html.lb-on{overflow:hidden}
 @media (max-width:899px){.lb-p,.lb-n{top:auto;bottom:max(6px,env(safe-area-inset-bottom));transform:none}.lb-stage{padding:60px 0 70px}}
 @media (prefers-reduced-motion:reduce){.lb{animation:none}}
 .lb-stage img,.lb-stage video{max-height:calc(100svh - 130px)}
+.drname{font-size:clamp(40px,8vw,64px)}@media (max-width:899px){.drname{font-size:min(7.6vw,40px);white-space:nowrap}}
