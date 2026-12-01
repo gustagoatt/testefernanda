@@ -536,3 +536,15 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 
 /* respiro topo → procedimentos */
 @media (max-width:899px){.hero2{padding-bottom:16px}.chap{padding-top:56px}}
+
+/* fotos da clínica: rolagem por JS em todas as telas + setas sutis */
+.marquee{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.marquee::-webkit-scrollbar{display:none}
+.track{animation:none}
+.mq-wrap{position:relative}
+.mq-btn{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(247,245,240,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cta);cursor:pointer;opacity:.7;transition:opacity .3s,background .3s}
+.mq-btn svg{width:8px;height:15px}
+.mq-btn.prev{left:clamp(8px,2vw,24px)}
+.mq-btn.next{right:clamp(8px,2vw,24px)}
+.mq-btn:hover{opacity:1;background:rgba(247,245,240,.85)}
+.mq-btn:focus-visible{opacity:1;outline:1px solid var(--bronze);outline-offset:2px}

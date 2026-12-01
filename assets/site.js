@@ -192,23 +192,36 @@ if (chap){
 /* fotos da clínica no celular: correm sozinhas e dá para arrastar com o dedo */
 var mq = $(".marquee");
 if (mq){
-  var small = matchMedia("(max-width: 899px)");
-  var hold = 0, lastT = 0, pos = 0;
-  var stop = function(){ hold = performance.now() + 2500; pos = mq.scrollLeft; };
-  ["touchstart","pointerdown","wheel"].forEach(function(ev){ mq.addEventListener(ev, stop, {passive:true}); });
-  mq.addEventListener("scroll", function(){ if (performance.now() < hold) stop(); }, {passive:true});
+  var hold = 0, lastT = 0, pos = 0, glide = null;
+  var stop = function(ms){ hold = performance.now() + (ms || 2500); if (!glide) pos = mq.scrollLeft; };
+  ["touchstart","pointerdown","wheel"].forEach(function(ev){ mq.addEventListener(ev, function(){ glide = null; stop(); }, {passive:true}); });
+  mq.addEventListener("mouseenter", function(){ stop(1e9); });
+  mq.addEventListener("mouseleave", function(){ stop(600); });
+  mq.addEventListener("scroll", function(){ if (!glide && performance.now() < hold) pos = mq.scrollLeft; }, {passive:true});
+  var half = function(){ var g = mq.querySelector(".group"); return g ? g.offsetWidth : 0; };
+  var wrapPos = function(h){ if (pos >= h) pos -= h; if (pos < 0) pos += h; };
+  $$(".mq-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var c = mq.querySelector(".card"), h = half(); if (!c || !h) return;
+      var d = (c.offsetWidth + 10) * (b.classList.contains("prev") ? -1 : 1);
+      pos = mq.scrollLeft;
+      if (d < 0 && pos + d < 0){ pos += h; mq.scrollLeft = pos; }
+      glide = { from: pos, to: pos + d, t0: performance.now(), dur: reduce ? 1 : 650 };
+      stop(4000);
+    });
+  });
   var step = function(t){
     var dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
-    if (small.matches && !reduce){
-      var g = mq.querySelector(".group");
-      var half = g ? g.offsetWidth : 0;
-      if (half){
-        if (t > hold){
-          pos += dt * 0.03;
-          if (pos >= half) pos -= half;
-          mq.scrollLeft = pos;
-        } else if (mq.scrollLeft >= half){ mq.scrollLeft -= half; pos = mq.scrollLeft; }
-      }
+    var h = half();
+    if (h){
+      if (glide){
+        var k = Math.min(1, (t - glide.t0) / glide.dur), e = 1 - Math.pow(1 - k, 3);
+        pos = glide.from + (glide.to - glide.from) * e;
+        if (k >= 1){ glide = null; }
+        wrapPos(h); mq.scrollLeft = pos;
+      } else if (t > hold && !reduce){
+        pos += dt * 0.03; wrapPos(h); mq.scrollLeft = pos;
+      } else if (mq.scrollLeft >= h){ mq.scrollLeft -= h; pos = mq.scrollLeft; }
     }
     requestAnimationFrame(step);
   };
