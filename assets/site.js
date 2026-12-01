@@ -133,7 +133,7 @@ $$(".fi button").forEach(function(b){
   b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); });
 });
 
-/* procedimentos: o item ativo acompanha a rolagem (computador) e o mouse */
+/* procedimentos: a foto ao lado troca com o mouse (computador) */
 var chap = $(".chap");
 if (chap){
   var items = $$(".chap-list a"), frames = $$(".chap-frame > *");
@@ -142,15 +142,32 @@ if (chap){
     frames.forEach(function(f, k){ f.classList.toggle("on", k === i); });
   };
   items.forEach(function(a, k){ a.addEventListener("mouseenter", function(){ setOn(k); }); a.addEventListener("focus", function(){ setOn(k); }); });
-  var wide = matchMedia("(min-width: 900px)");
-  var onChap = function(){
-    if (!wide.matches || reduce) return;
-    var r = chap.getBoundingClientRect(), span = r.height - innerHeight;
-    if (span <= 0) return;
-    var pr = Math.min(.999, Math.max(0, -r.top / span));
-    setOn(Math.floor(pr * items.length));
+}
+
+/* fotos da clínica no celular: correm sozinhas e dá para arrastar com o dedo */
+var mq = $(".marquee");
+if (mq){
+  var small = matchMedia("(max-width: 899px)");
+  var hold = 0, lastT = 0, pos = 0;
+  var stop = function(){ hold = performance.now() + 2500; pos = mq.scrollLeft; };
+  ["touchstart","pointerdown","wheel"].forEach(function(ev){ mq.addEventListener(ev, stop, {passive:true}); });
+  mq.addEventListener("scroll", function(){ if (performance.now() < hold) stop(); }, {passive:true});
+  var step = function(t){
+    var dt = lastT ? Math.min(64, t - lastT) : 16; lastT = t;
+    if (small.matches && !reduce){
+      var g = mq.querySelector(".group");
+      var half = g ? g.offsetWidth : 0;
+      if (half){
+        if (t > hold){
+          pos += dt * 0.03;
+          if (pos >= half) pos -= half;
+          mq.scrollLeft = pos;
+        } else if (mq.scrollLeft >= half){ mq.scrollLeft -= half; pos = mq.scrollLeft; }
+      }
+    }
+    requestAnimationFrame(step);
   };
-  addEventListener("scroll", onChap, {passive:true}); onChap();
+  requestAnimationFrame(step);
 }
 
 /* medição só com consentimento (LGPD) */
