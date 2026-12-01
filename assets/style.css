@@ -587,3 +587,11 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 }
 video.card{display:block;background:var(--sand)}
 .card{height:auto;aspect-ratio:3/4;object-fit:cover}
+/* galeria da página A clínica */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img,.gal video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--sand)}
+.gal .g-wide{grid-column:1/-1;aspect-ratio:4/3;object-position:58% 50%}
+@media (min-width:900px){
+  .gal{grid-template-columns:repeat(4,1fr);gap:12px}
+  .gal .g-wide{aspect-ratio:16/7}
+}
