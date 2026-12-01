@@ -442,8 +442,8 @@ p{margin:0}
 .social a{width:48px;height:48px;border:1px solid var(--sand-2);border-radius:50%;display:grid;place-items:center;color:var(--brown);transition:background .3s,color .3s,border-color .3s}
 .social a:hover{background:var(--brown);color:var(--off);border-color:var(--brown)}
 .social svg{width:20px;height:20px}
-.map{line-height:0;background:var(--sand)}
-.map iframe{width:100%;height:clamp(320px,48vw,520px);border:0;filter:grayscale(1) sepia(.18) contrast(.92) brightness(1.04)}
+.gmap{line-height:0;background:var(--sand)}
+.gmap iframe{width:100%;height:clamp(320px,48vw,520px);border:0;filter:grayscale(1) sepia(.18) contrast(.92) brightness(1.04)}
 .ig{position:relative;display:grid;place-items:center;padding:clamp(72px,10vw,128px) 0;overflow:hidden}
 .ig-w{margin:0;font-family:var(--serif);font-size:min(7.6vw,104px);line-height:1;white-space:nowrap;color:var(--sand-2);user-select:none}
 .ig-b{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--off);border:1px solid var(--taupe);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);transition:background .3s,color .3s}
@@ -532,3 +532,4 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 .ig-b:hover{background:var(--cta);border-color:var(--cta)}
 .stars{color:var(--gold)}
 .chap-list svg{color:var(--bronze)}
+.arch img{filter:none}
