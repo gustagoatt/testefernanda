@@ -579,3 +579,9 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 .hk{text-wrap:balance}
 .chap-list .ds{text-wrap:pretty}
 @media (max-width:899px){.strip-head h2{font-size:min(6.3vw,34px);white-space:nowrap}}
+/* mesmo destaque: "Procedimentos" e "Um espaço pensado para você" */
+.chap h2{font-size:clamp(30px,7vw,48px)}
+@media (max-width:899px){
+  .chap h2{font-size:min(6.3vw,34px);margin-bottom:28px}
+  .chap-list .nm{font-size:20px}
+}
