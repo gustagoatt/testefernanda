@@ -116,7 +116,8 @@ if (bd) (function(){
     var src = list[idx], el;
     if (src.tagName === "VIDEO"){
       el = document.createElement("video");
-      el.src = src.currentSrc || src.src; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.muted = true;
+      el.src = (src.currentSrc || src.src).replace("tour.mp4", "tour-som.mp4"); el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.muted = false;
+      el.addEventListener("loadeddata", function(){ var pr = el.play(); if (pr && pr.catch) pr.catch(function(){ el.muted = true; el.play(); }); });
     } else {
       el = document.createElement("img"); el.src = src.currentSrc || src.src; el.alt = src.alt || "";
     }
