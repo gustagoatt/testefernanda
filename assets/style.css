@@ -414,3 +414,24 @@ p{margin:0}
   .arch img{transform:none}
   
 }
+
+/* topo: foto recortada, corte seco */
+.hero2{border-bottom:1px solid var(--sand-2)}
+.arch.cutout{border-radius:0;background:none;overflow:visible;aspect-ratio:auto;width:min(80vw,360px);margin:0 auto;align-self:end}
+.arch.cutout img{display:block;height:auto;object-fit:contain;filter:none}
+@media (max-width:899px){
+  .hero2{padding-bottom:0}
+  .hgrid .lines{order:1}.hgrid .hk{order:2}.hgrid .hc{order:3;margin-bottom:28px}.arch.cutout{order:4;margin-bottom:-1px}
+}
+@media (min-width:900px){
+  .hero2{padding-bottom:0}
+  .hero2:has(.cutout) .hgrid{align-self:flex-end;align-content:end;grid-template-rows:minmax(0,1fr) auto}
+  .arch.cutout{grid-column:2;grid-row:1 / span 2;width:min(36vw,500px);margin-bottom:-1px}
+  .hero2:has(.cutout) .hl{align-self:start;margin-top:.2em}
+  .hk,.hc{margin-bottom:44px}
+}
+@media (min-width:900px) and (max-width:1199px){
+  .arch.cutout{width:30vw}
+  .hero2:has(.cutout) .hgrid{column-gap:24px}
+}
+@media (min-width:900px){.hero2:has(.cutout){min-height:0}}
