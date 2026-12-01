@@ -578,3 +578,4 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 }
 .hk{text-wrap:balance}
 .chap-list .ds{text-wrap:pretty}
+@media (max-width:899px){.strip-head h2{font-size:min(6.3vw,34px);white-space:nowrap}}
