@@ -27,9 +27,8 @@
       <a href="../#procedimentos">Procedimentos</a>
       <a href="../a-clinica/">A clínica</a>
       <a href="../a-doutora/">A doutora</a>
-      <a href="../contato/">Contato</a>
     </nav>
-    <a class="btn cta js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agendar</a>
+    <a class="btn cta" href="../contato/">Agendar</a>
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
   </div>
 </header>
@@ -38,8 +37,7 @@
   <div class="sub" id="subList"><div><a href="../tratamentos/harmonizacao-facial/">Harmonização facial</a><a href="../tratamentos/gerenciamento-do-envelhecimento/">Gerenciamento do envelhecimento</a><a href="../tratamentos/regeneracao-da-pele/">Regeneração e qualidade de pele</a><a href="../tratamentos/harmonizacao-corporal/">Harmonização corporal</a></div></div>
   <a class="dl" href="../a-clinica/">A clínica</a>
   <a class="dl" href="../a-doutora/">A doutora</a>
-  <a class="dl" href="../contato/">Contato</a>
-  <a class="btn js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agende sua experiência</a>
+  <a class="btn" href="../contato/">Agende sua experiência</a>
   <p class="dfoot">Primavera do Leste — MT</p>
 </nav>
 
@@ -55,6 +53,7 @@
         <div class="tabs" role="tablist" aria-label="Área">
           <button type="button" role="tab" id="tb-rosto" aria-selected="true" aria-controls="pn-rosto">Rosto</button>
           <button type="button" role="tab" id="tb-corpo" aria-selected="false" aria-controls="pn-corpo" tabindex="-1">Corpo</button>
+          <button type="button" role="tab" id="tb-duvida" aria-selected="false" aria-controls="pn-duvida" tabindex="-1">Dúvida</button>
         </div>
         <!-- CONFERIR com a Dra. Fernanda se os objetivos batem com os procedimentos que ela faz -->
         <div class="objs" role="tabpanel" id="pn-rosto" aria-labelledby="tb-rosto">
@@ -73,10 +72,16 @@
         <button type="button" class="obj" aria-pressed="false" data-v="Gordura localizada"><span class="on">Gordura localizada</span><span class="od">Reduzir medidas em áreas que incomodam.</span><i aria-hidden="true"></i></button>
         <button type="button" class="obj" aria-pressed="false" data-v=""><span class="on">Não sei por onde começar</span><span class="od">Uma avaliação para entender o que faz sentido para você.</span><i aria-hidden="true"></i></button>
         </div>
+        <div class="dq" role="tabpanel" id="pn-duvida" aria-labelledby="tb-duvida" hidden>
+          <label for="pDoubt">Qual é a sua dúvida?</label>
+          <textarea id="pDoubt" rows="5" placeholder="Escreva aqui. Ex.: valores, formas de pagamento, como funciona a avaliação..."></textarea>
+          <p>A clínica responde pelo WhatsApp.</p>
+        </div>
       </div>
       <aside class="panel" aria-labelledby="t-msg">
         <div class="ptop"><h2 id="t-msg">Sua mensagem</h2><span id="pCount">Nenhum objetivo</span></div>
         <label class="pname"><span>Seu nome</span><input id="pName" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
+        <div class="pchips"><button type="button" class="pchip" data-proc="harmonizacao-facial" data-v="harmonização facial" data-tab="rosto" hidden>Harmonização facial <span aria-hidden="true">×</span><span class="sr">remover</span></button><button type="button" class="pchip" data-proc="gerenciamento-do-envelhecimento" data-v="gerenciamento do envelhecimento" data-tab="rosto" hidden>Gerenciamento do envelhecimento <span aria-hidden="true">×</span><span class="sr">remover</span></button><button type="button" class="pchip" data-proc="regeneracao-da-pele" data-v="regeneração e qualidade de pele" data-tab="rosto" hidden>Regeneração e qualidade de pele <span aria-hidden="true">×</span><span class="sr">remover</span></button><button type="button" class="pchip" data-proc="harmonizacao-corporal" data-v="harmonização corporal" data-tab="corpo" hidden>Harmonização corporal <span aria-hidden="true">×</span><span class="sr">remover</span></button></div>
         <p class="plabel">Prévia do que será enviado</p>
         <div class="bubble"><p id="pText"></p><span>agora ✓✓</span></div>
         <a class="pbtn" id="pSend" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 20l1.2-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.7.4-1.6.5-2.6.1-2-.8-3.6-2.4-4.4-4.4-.4-1-.3-1.9.1-2.6z"/></svg></i></a>
@@ -125,7 +130,7 @@
     </div>
   </div>
 </footer>
-<div class="dock" id="dock"><a class="btn js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agende sua experiência</a></div>
+<div class="dock" id="dock"><a class="btn" href="../contato/">Agende sua experiência</a></div>
 <div class="consent" id="consent" role="dialog" aria-label="Cookies">
   <p>Usamos cookies para medir as visitas e melhorar sua experiência, de acordo com a LGPD.</p>
   <div class="row"><button type="button" id="cNo">Recusar</button><button type="button" class="ok" id="cYes">Aceitar</button></div>

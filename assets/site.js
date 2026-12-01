@@ -38,11 +38,13 @@ document.addEventListener("click", function(e){
 /* contato: monte sua mensagem */
 var bd = $("#builder");
 if (bd) (function(){
-  var tabs = $$("#builder [role=tab]"), objs = $$("#builder .obj");
-  var nameEl = $("#pName"), txt = $("#pText"), cnt = $("#pCount"), send = $("#pSend");
+  var tabs = $$("#builder [role=tab]"), objs = $$("#builder .obj"), chips = $$("#builder .pchip");
+  var nameEl = $("#pName"), doubt = $("#pDoubt"), txt = $("#pText"), cnt = $("#pCount"), send = $("#pSend");
+  var mode = "rosto";
   function sel(t){
     tabs.forEach(function(b){ var on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
       $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+    mode = t.id.replace("tb-", ""); update();
   }
   tabs.forEach(function(b, i){
     b.addEventListener("click", function(){ sel(b); });
@@ -52,30 +54,44 @@ if (bd) (function(){
     });
   });
   function update(){
-    var picked = objs.filter(function(o){ return o.getAttribute("aria-pressed") === "true"; });
-    var face = [], body = [], unsure = false;
-    picked.forEach(function(o){
-      var v = o.getAttribute("data-v");
-      if (!v) { unsure = true; return; }
-      (o.closest("#pn-corpo") ? body : face).push(v.toLowerCase());
-    });
     var nm = (nameEl.value || "").trim();
-    var t = "Olá! " + (nm ? "Meu nome é " + nm + ". " : "") + "Vim pelo site e gostaria de agendar uma avaliação.";
-    var items = face.concat(body);
-    if (items.length) t += " Tenho interesse em: " + joinPt(items) + ".";
-    if (unsure) t += (items.length ? " Também" : "") + " Gostaria de ajuda para saber por onde começar.";
-    txt.textContent = t;
-    var k = picked.length;
-    cnt.textContent = k ? k + (k > 1 ? " objetivos" : " objetivo") : "Nenhum objetivo";
+    var hi = "Olá! " + (nm ? "Meu nome é " + nm + ". " : "");
+    var t, label;
+    if (mode === "duvida"){
+      var q = (doubt.value || "").trim();
+      t = hi + "Vim pelo site e tenho uma dúvida" + (q ? ": " + q : ".");
+      label = "Dúvida";
+      send.firstChild.nodeValue = "Enviar pelo WhatsApp ";
+    } else {
+      var items = [], unsure = false, k = 0;
+      chips.forEach(function(c){ if (!c.hidden){ items.push(c.getAttribute("data-v")); k++; } });
+      objs.forEach(function(o){
+        if (o.getAttribute("aria-pressed") !== "true") return;
+        var v = o.getAttribute("data-v"); k++;
+        if (!v) unsure = true; else items.push(v.toLowerCase());
+      });
+      t = hi + "Vim pelo site e gostaria de agendar uma avaliação.";
+      if (items.length) t += " Tenho interesse em: " + joinPt(items) + ".";
+      if (unsure) t += (items.length ? " Também" : "") + " Gostaria de ajuda para saber por onde começar.";
+      label = k ? k + (k > 1 ? " objetivos" : " objetivo") : "Nenhum objetivo";
+      send.firstChild.nodeValue = "Agendar pelo WhatsApp ";
+    }
+    txt.textContent = t; cnt.textContent = label;
     send.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
   }
   objs.forEach(function(o){ o.addEventListener("click", function(){
     o.setAttribute("aria-pressed", o.getAttribute("aria-pressed") === "true" ? "false" : "true"); update(); }); });
+  chips.forEach(function(c){ c.addEventListener("click", function(){ c.hidden = true; update(); }); });
   nameEl.addEventListener("input", update);
+  doubt.addEventListener("input", update);
   send.addEventListener("click", function(){
     if (window.fbq) fbq("track", "Contact");
-    if (window.gtag) gtag("event", "whatsapp_builder");
+    if (window.gtag) gtag("event", mode === "duvida" ? "whatsapp_duvida" : "whatsapp_agendar");
   });
+  /* vindo da página de um procedimento: já marca o procedimento */
+  var proc = (location.search.match(/[?&]proc=([\w-]+)/) || [])[1];
+  var chip = proc && $('#builder .pchip[data-proc="' + proc + '"]');
+  if (chip){ chip.hidden = false; if (chip.getAttribute("data-tab") === "corpo"){ sel($("#tb-corpo")); return; } }
   update();
 })();
 
