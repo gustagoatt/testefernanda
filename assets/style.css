@@ -511,3 +511,24 @@ body:has(#builder) .dock{display:none}
 @media (prefers-reduced-motion:reduce){.obj,.obj i,.obj i::after,.tabs button{transition:none}}
 .objs[hidden]{display:none}.bhead h1{max-width:15ch}
 @media (max-width:899px){.pbtn{letter-spacing:.12em;font-size:11px;padding-left:20px}}
+
+/* ===== detalhes em marrom (como no site oficial) ===== */
+:root{--cta:#5A4332;--cta-h:#47352A;--bronze:#8C6A3D;--gold:#C9A86F}
+::selection{background:#E8DCCB;color:var(--ink)}
+:focus-visible{outline-color:var(--bronze)}
+.btn{background:var(--cta);border-color:var(--cta);color:#fff}
+.btn:hover{background:var(--cta-h);border-color:var(--cta-h);color:#fff}
+em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
+.logo small{color:var(--bronze)}
+.arrow,.back{color:var(--cta)}
+.arch{outline:1px solid rgba(201,168,111,.75);outline-offset:10px}
+.tabs button[aria-selected=true]{background:var(--cta)}
+.obj[aria-pressed=true]{border-color:var(--bronze)}
+.obj[aria-pressed=true] i{background:var(--bronze);border-color:var(--bronze)}
+.panel{background:var(--cta)}
+.pbtn i{background:#EFE6DA;color:var(--cta)}
+.social a{color:var(--cta)}
+.social a:hover{background:var(--cta);border-color:var(--cta)}
+.ig-b:hover{background:var(--cta);border-color:var(--cta)}
+.stars{color:var(--gold)}
+.chap-list svg{color:var(--bronze)}
