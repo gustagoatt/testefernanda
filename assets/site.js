@@ -34,6 +34,24 @@ document.addEventListener("click", function(e){
   if (window.gtag) gtag("event", "whatsapp_click");
 });
 
+
+/* formulário de contato: abre o WhatsApp com a mensagem pronta */
+var cf = $("#contactForm");
+if (cf) cf.addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = function(n){ return (cf.elements[n].value || "").trim(); };
+  var err = $("#cErr");
+  if (!v("nome") || !v("msg")) { err.hidden = false; (v("nome") ? cf.elements.msg : cf.elements.nome).focus(); return; }
+  err.hidden = true;
+  var t = "Olá! Meu nome é " + v("nome") + ".";
+  if (v("email")) t += "\nE-mail: " + v("email");
+  if (v("whats")) t += "\nWhatsApp: " + v("whats");
+  t += "\n\n" + v("msg");
+  if (window.fbq) fbq("track", "Contact");
+  if (window.gtag) gtag("event", "form_whatsapp");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+});
+
 requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
 
 /* menu */
