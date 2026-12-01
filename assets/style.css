@@ -585,3 +585,5 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
   .chap h2{font-size:min(6.3vw,34px);margin-bottom:28px}
   .chap-list .nm{font-size:20px}
 }
+video.card{display:block;background:var(--sand)}
+.card{height:auto;aspect-ratio:3/4;object-fit:cover}
