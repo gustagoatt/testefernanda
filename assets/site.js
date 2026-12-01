@@ -114,7 +114,7 @@ $$(".goal").forEach(function(g){
 
 /* revelação */
 /* a foto recortada não é "vista" pelo observador, então observamos o elemento pai */
-var rvs = $$(".rv, .mask");
+var rvs = $$(".rv, .mask, .develop");
 if (reduce || !("IntersectionObserver" in window)) rvs.forEach(function(el){ el.classList.add("in"); });
 else {
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){
@@ -123,7 +123,7 @@ else {
     el.classList.add("in"); io.unobserve(e.target);
   }); }, {rootMargin:"0px 0px -6% 0px", threshold:.05});
   rvs.forEach(function(el){
-    if (el.classList.contains("mask")){ el.parentNode._rv = el; io.observe(el.parentNode); }
+    if (el.classList.contains("mask") || el.classList.contains("develop")){ el.parentNode._rv = el; io.observe(el.parentNode); }
     else io.observe(el);
   });
 }
@@ -133,20 +133,24 @@ $$(".fi button").forEach(function(b){
   b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); });
 });
 
-/* leve parallax na foto da doutora */
-var plx = $$(".plx img");
-if (plx.length && !reduce){
-  var tick = false;
-  var run = function(){
-    plx.forEach(function(img){
-      var r = img.parentNode.getBoundingClientRect();
-      var k = (r.top + r.height/2 - innerHeight/2) / innerHeight;
-      img.style.transform = "scale(1.12) translateY(" + (k * -6).toFixed(2) + "%)";
-    });
-    tick = false;
+/* procedimentos: o item ativo acompanha a rolagem (computador) e o mouse */
+var chap = $(".chap");
+if (chap){
+  var items = $$(".chap-list a"), frames = $$(".chap-frame > *");
+  var setOn = function(i){
+    items.forEach(function(a, k){ a.classList.toggle("on", k === i); });
+    frames.forEach(function(f, k){ f.classList.toggle("on", k === i); });
   };
-  addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(run); } }, {passive:true});
-  run();
+  items.forEach(function(a, k){ a.addEventListener("mouseenter", function(){ setOn(k); }); a.addEventListener("focus", function(){ setOn(k); }); });
+  var wide = matchMedia("(min-width: 900px)");
+  var onChap = function(){
+    if (!wide.matches || reduce) return;
+    var r = chap.getBoundingClientRect(), span = r.height - innerHeight;
+    if (span <= 0) return;
+    var pr = Math.min(.999, Math.max(0, -r.top / span));
+    setOn(Math.floor(pr * items.length));
+  };
+  addEventListener("scroll", onChap, {passive:true}); onChap();
 }
 
 /* medição só com consentimento (LGPD) */

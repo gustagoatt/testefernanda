@@ -340,3 +340,72 @@ p{margin:0}
   .tiles{padding:14px;gap:8px}
   .tile{min-height:68px;padding:0 14px;font-size:14px}
 }
+
+/* ===== v3: cabeçalho, topo em arco, procedimentos fixos ===== */
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{justify-self:auto;align-items:flex-start}
+.logo small{padding-left:0}
+.logo b{font-size:clamp(17px,4.4vw,22px);padding-left:0}
+.hnav{display:none}
+.header .cta{display:none}
+.menu-btn{order:3;width:44px;justify-content:flex-end}
+
+.hero2{padding:96px 0 56px}
+.hgrid{display:grid;justify-items:center;text-align:center}
+.hgrid h1{order:2;margin-top:28px;font-size:clamp(46px,13vw,92px);line-height:1.02}
+.hgrid .hl{display:block}
+.hgrid .hr{display:block;color:var(--brown);font-style:normal}
+.arch{order:1;margin:0;width:min(74vw,340px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand-2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(.45) contrast(.96) brightness(1.03);transform:scale(1.08);transition:transform 2.6s var(--ease)}
+.loaded .arch img{transform:scale(1)}
+.hk{order:3;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.hc{order:4;margin-top:6px;color:var(--brown)}
+
+.chap{padding:clamp(72px,10vw,120px) 0 0}
+.chap h2{font-size:clamp(34px,7.4vw,56px);margin-bottom:24px}
+.chap-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.chap-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.chap-list .nm{font-family:var(--serif);font-size:clamp(24px,6vw,30px);line-height:1.2}
+.chap-list .ds{grid-column:1;font-size:14px;color:var(--ink-2)}
+.chap-list svg{grid-column:2;grid-row:1 / span 2;width:26px;height:10px;transition:transform .5s var(--ease)}
+.chap-list a:hover svg{transform:translateX(6px)}
+.chap-frame{display:none}
+
+.develop img{filter:grayscale(1) contrast(.75) brightness(1.25);opacity:.35;transform:scale(1.05);transition:filter 1.8s var(--ease),opacity 1.4s var(--ease),transform 1.8s var(--ease)}
+.develop.in img{filter:none;opacity:1;transform:none}
+
+@media (min-width:900px){
+  .hnav{display:flex;gap:36px;margin-left:auto}
+  .hnav a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);min-height:44px;display:inline-flex;align-items:center;transition:color .3s}
+  .hnav a:hover{color:var(--ink)}
+  .header .cta{display:inline-flex;min-height:44px;padding:0 24px;border-radius:999px}
+  .menu-btn{display:none}
+  .logo{flex:none}
+
+  .hero2{padding:112px 0 44px;min-height:100svh;display:flex;align-items:stretch}
+  .hgrid{width:100%;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:40px;align-items:center;text-align:left;justify-items:stretch}
+  .hgrid .ln{white-space:nowrap}
+  .hgrid h1{display:contents}
+  .hgrid .hl{grid-column:1;grid-row:1;align-self:start;margin-top:-.08em;justify-self:end;text-align:right;font-size:clamp(44px,4.2vw,60px);line-height:1.06}
+  .hgrid .hr{grid-column:3;grid-row:1;align-self:end;justify-self:start;font-size:clamp(52px,5vw,76px);line-height:1;margin-bottom:-.12em}
+  .arch{grid-column:2;grid-row:1;width:min(30vw,420px);height:auto}
+  .hk{grid-column:1;grid-row:2;margin:28px 0 0;justify-self:start;align-self:end;max-width:26ch}
+  .hc{grid-column:3;grid-row:2;margin:28px 0 0;justify-self:end;align-self:end}
+
+  .chap{height:260vh;padding:0}
+  .chap-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:80px}
+  .chap-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;width:100%}
+  .chap-list a{padding:22px 0}
+  .chap-list .nm{color:var(--ink-3, #B9B1AA);transition:color .5s var(--ease)}
+  .chap-list .ds{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .6s var(--ease)}
+  .chap-list a.on .nm{color:var(--ink)}
+  .chap-list a.on .ds{max-height:3em;opacity:1}
+  .chap-frame{display:block;position:relative;aspect-ratio:4/5;max-height:calc(100svh - 180px);justify-self:end;width:100%;max-width:520px}
+  .chap-frame > *{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+  .chap-frame > .on{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .develop img{filter:none;opacity:1;transform:none}
+  .arch img{transform:none}
+  .chap{height:auto}.chap-pin{position:static;height:auto;padding:96px 0}
+}

@@ -26,9 +26,14 @@
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="header" id="header">
   <div class="wrap">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><span class="lbl">MENU</span></button>
     <a class="logo" href="./" aria-label="Fernanda Agostini – início"><small>CLÍNICA</small><b>FERNANDA AGOSTINI</b></a>
-    <a class="btn line cta js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agende sua experiência</a>
+    <nav class="hnav" aria-label="Principal">
+      <a href="./#procedimentos">Procedimentos</a>
+      <a href="a-clinica/">A clínica</a>
+      <a href="a-doutora/">A doutora</a>
+    </nav>
+    <a class="btn cta js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar minha experiência.">Agendar</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
   </div>
 </header>
 <nav class="drawer" id="drawer" aria-label="Menu">
@@ -42,26 +47,47 @@
 
 <main id="conteudo">
 
-<section class="hero" data-first>
-  <div class="photo">
-    <!-- SUBSTITUIR pela fotografia profissional nova da Dra. Fernanda -->
-    <img src="img/fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1207" fetchpriority="high">
+<section class="hero2" data-first>
+  <div class="wrap hgrid">
+    <h1 class="lines">
+      <span class="hl"><span class="ln"><span>Sua melhor</span></span><span class="ln"><span>versão é</span></span></span>
+      <em class="hr ln"><span>ser você</span></em>
+    </h1>
+    <figure class="arch">
+      <!-- SUBSTITUIR pela fotografia profissional nova da Dra. Fernanda -->
+      <img src="img/fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1207" fetchpriority="high">
+    </figure>
+    <p class="hk fade">Harmonização facial e corporal em Primavera do Leste</p>
+    <a class="arrow hc fade" href="#procedimentos">Conheça os procedimentos <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
   </div>
-  <div class="copy">
-    <h1 class="lines"><span class="ln"><span>Sua melhor</span></span> <span class="ln"><span>versão é</span></span> <em class="ln"><span>ser você</span></em></h1>
-    <a class="arrow fade" href="#tratamentos">Conheça os tratamentos <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
+</section>
+
+<section class="chap" id="procedimentos" aria-labelledby="t-proc">
+  <div class="chap-pin">
+    <div class="wrap chap-grid">
+      <div>
+        <h2 id="t-proc">Procedimentos</h2>
+        <ul class="chap-list">
+          <li><a href="tratamentos/harmonizacao-facial/" data-i="0" class="on"><span class="nm">Harmonização facial</span><span class="ds">Contorno, estruturação e embelezamento facial.</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
+          <li><a href="tratamentos/gerenciamento-do-envelhecimento/" data-i="1"><span class="nm">Gerenciamento do envelhecimento</span><span class="ds">Firmeza, sustentação e estímulo de colágeno.</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
+          <li><a href="tratamentos/regeneracao-da-pele/" data-i="2"><span class="nm">Regeneração e qualidade de pele</span><span class="ds">Viço, textura e luminosidade.</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
+          <li><a href="tratamentos/harmonizacao-corporal/" data-i="3"><span class="nm">Harmonização corporal</span><span class="ds">Contorno e firmeza, proporcionais ao seu corpo.</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
+        </ul>
+      </div>
+      <!-- FOTOS DOS PROCEDIMENTOS: trocar cada <div class="ph"> por <img src="img/procedimentos/..." alt="..."> -->
+      <div class="chap-frame" aria-hidden="true">
+        <div class="ph on" data-i="0"><span>Foto · harmonização facial</span></div>
+        <div class="ph" data-i="1"><span>Foto · gerenciamento do envelhecimento</span></div>
+        <div class="ph" data-i="2"><span>Foto · regeneração e qualidade de pele</span></div>
+        <div class="ph" data-i="3"><span>Foto · harmonização corporal</span></div>
+      </div>
+    </div>
   </div>
-  <ul class="tiles stag" id="tratamentos" aria-label="Tratamentos">
-      <li><a class="tile" href="tratamentos/harmonizacao-facial/"><span>Harmonização facial</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
-      <li><a class="tile" href="tratamentos/gerenciamento-do-envelhecimento/"><span>Gerenciamento do envelhecimento</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
-      <li><a class="tile" href="tratamentos/regeneracao-da-pele/"><span>Regeneração e qualidade de pele</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
-      <li><a class="tile" href="tratamentos/harmonizacao-corporal/"><span>Harmonização corporal</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
-  </ul>
 </section>
 
 
 <section class="strip" aria-labelledby="t-cli">
-  <div class="wrap strip-head rv">
+  <div class="wrap strip-head">
     <h2 id="t-cli">Um espaço pensado para você</h2>
     <a class="arrow" href="a-clinica/">Conheça a clínica <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
   </div>
@@ -90,8 +116,8 @@
 
 <section class="duo rev" aria-labelledby="t-dra">
   <div class="wrap duo-grid">
-    <div class="duo-img mask plx"><img src="img/dra-fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1121" loading="lazy" decoding="async"></div>
-    <div class="duo-txt rv">
+    <div class="duo-img develop"><img src="img/dra-fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1121" loading="lazy" decoding="async"></div>
+    <div class="duo-txt">
       <h2 id="t-dra">Olhar individual para a sua beleza</h2>
       <p>A Dra. Fernanda Agostini promove beleza com naturalidade e saúde, respeitando a individualidade de cada paciente.</p>
       <!-- PREENCHER com as informações enviadas pela Dra. Fernanda -->
