@@ -184,8 +184,53 @@ p{margin:0}
 .place dd{margin:4px 0 0;font-family:var(--serif);font-size:21px;line-height:1.35}
 .place .arrow{margin-top:28px;color:var(--brown)}
 
+/* frase do topo: linha a linha */
+.lines .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.lines .ln > span{display:inline-block;transform:translateY(108%);transition:transform 1.3s var(--ease)}
+.loaded .lines .ln > span{transform:none}
+.lines .ln:nth-child(2) > span{transition-delay:.12s}
+.lines .ln:nth-child(3) > span{transition-delay:.26s}
+/* tratamentos entram em sequência */
+.stag li{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.loaded .stag li{opacity:1;transform:none}
+.loaded .stag li:nth-child(1){transition-delay:.55s}.loaded .stag li:nth-child(2){transition-delay:.65s}
+.loaded .stag li:nth-child(3){transition-delay:.75s}.loaded .stag li:nth-child(4){transition-delay:.85s}
+.tile svg{transition:transform .5s var(--ease)}
+/* foto revelada de baixo para cima */
+.mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--ease)}
+.mask.in{clip-path:inset(0 0 0 0)}
+.plx img{transform:scale(1.12);will-change:transform}
+
+/* faixa de fotos da clínica */
+.strip{padding:clamp(72px,10vw,120px) 0 0;overflow:hidden}
+.strip-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px;margin-bottom:28px}
+.strip-head h2{font-size:clamp(30px,7vw,48px)}
+.strip-head .arrow{color:var(--brown)}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marquee:hover .track,.marquee:active .track{animation-play-state:paused}
+.group{display:flex;gap:10px;padding-right:10px}
+.card{flex:none;width:clamp(150px,38vw,230px);aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card.ph span{font-size:9.5px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* formação, especializações, mentoria */
+.fold{margin:26px 0 6px;border-top:1px solid var(--line)}
+.fi{border-bottom:1px solid var(--line)}
+.fi button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--serif);font-size:22px;text-align:left;color:inherit}
+.fi button i{width:13px;height:13px;position:relative;flex:none;transition:transform .45s var(--ease)}
+.fi button i::before,.fi button i::after{content:"";position:absolute;top:50%;left:0;width:13px;height:1px;background:currentColor}
+.fi button i::after{transform:rotate(90deg);transition:transform .45s var(--ease)}
+.fi button[aria-expanded="true"] i{transform:rotate(180deg)}
+.fi button[aria-expanded="true"] i::after{transform:rotate(0)}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.fb > div{overflow:hidden}
+.fb p{padding:0 0 18px;font-size:15px;color:var(--ink-2)}
+.fi button[aria-expanded="true"] + .fb{grid-template-rows:1fr}
+
 /* blocos editoriais da página inicial */
-.duo{padding:clamp(64px,10vw,120px) 0 0}
+.duo{padding:clamp(72px,10vw,120px) 0 0}
 .duo + .duo{padding-top:clamp(56px,8vw,96px)}
 .duo-grid{display:grid;gap:28px}
 .duo-img{aspect-ratio:4/5;overflow:hidden;width:100%}
@@ -283,6 +328,9 @@ p{margin:0}
   .consent{left:auto;right:24px;bottom:24px;max-width:400px}
 }
 @media (prefers-reduced-motion:reduce){
+  .track{animation:none}.marquee{overflow-x:auto}
+  .mask{clip-path:none}.plx img{transform:none!important}
+  .lines .ln > span,.stag li{transform:none;opacity:1}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv,.fade{opacity:1;transform:none}

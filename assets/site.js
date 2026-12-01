@@ -113,11 +113,40 @@ $$(".goal").forEach(function(g){
 });
 
 /* revelação */
-var rvs = $$(".rv");
+/* a foto recortada não é "vista" pelo observador, então observamos o elemento pai */
+var rvs = $$(".rv, .mask");
 if (reduce || !("IntersectionObserver" in window)) rvs.forEach(function(el){ el.classList.add("in"); });
 else {
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -6% 0px", threshold:.05});
-  rvs.forEach(function(el){ io.observe(el); });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (!e.isIntersecting) return;
+    var el = e.target._rv || e.target;
+    el.classList.add("in"); io.unobserve(e.target);
+  }); }, {rootMargin:"0px 0px -6% 0px", threshold:.05});
+  rvs.forEach(function(el){
+    if (el.classList.contains("mask")){ el.parentNode._rv = el; io.observe(el.parentNode); }
+    else io.observe(el);
+  });
+}
+
+/* formação, especializações, mentoria */
+$$(".fi button").forEach(function(b){
+  b.addEventListener("click", function(){ b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"); });
+});
+
+/* leve parallax na foto da doutora */
+var plx = $$(".plx img");
+if (plx.length && !reduce){
+  var tick = false;
+  var run = function(){
+    plx.forEach(function(img){
+      var r = img.parentNode.getBoundingClientRect();
+      var k = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+      img.style.transform = "scale(1.12) translateY(" + (k * -6).toFixed(2) + "%)";
+    });
+    tick = false;
+  };
+  addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(run); } }, {passive:true});
+  run();
 }
 
 /* medição só com consentimento (LGPD) */

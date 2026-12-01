@@ -48,10 +48,10 @@
     <img src="img/fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1207" fetchpriority="high">
   </div>
   <div class="copy">
-    <h1 class="fade">Sua melhor versão é <em>ser você</em></h1>
+    <h1 class="lines"><span class="ln"><span>Sua melhor</span></span> <span class="ln"><span>versão é</span></span> <em class="ln"><span>ser você</span></em></h1>
     <a class="arrow fade" href="#tratamentos">Conheça os tratamentos <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
   </div>
-  <ul class="tiles fade" id="tratamentos" aria-label="Tratamentos">
+  <ul class="tiles stag" id="tratamentos" aria-label="Tratamentos">
       <li><a class="tile" href="tratamentos/harmonizacao-facial/"><span>Harmonização facial</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
       <li><a class="tile" href="tratamentos/gerenciamento-do-envelhecimento/"><span>Gerenciamento do envelhecimento</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
       <li><a class="tile" href="tratamentos/regeneracao-da-pele/"><span>Regeneração e qualidade de pele</span><svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a></li>
@@ -60,24 +60,46 @@
 </section>
 
 
-<section class="duo" aria-labelledby="t-cli">
-  <div class="wrap duo-grid">
-    <!-- SUBSTITUIR por uma foto da clínica -->
-    <div class="duo-img ph"><span>Foto · a clínica</span></div>
-    <div class="duo-txt">
-      <h2 id="t-cli">Um espaço pensado para você</h2>
-      <p>Ambiente reservado e acolhedor, para você se sentir à vontade do início ao fim.</p>
-      <a class="arrow" href="a-clinica/">Conheça a clínica <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
+<section class="strip" aria-labelledby="t-cli">
+  <div class="wrap strip-head rv">
+    <h2 id="t-cli">Um espaço pensado para você</h2>
+    <a class="arrow" href="a-clinica/">Conheça a clínica <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
+  </div>
+  <!-- FOTOS DA CLÍNICA: trocar cada <div class="card ph"> por <img class="card" src="img/clinica/foto-1.jpg" alt="..."> (repetir as mesmas fotos no segundo grupo) -->
+  <div class="marquee" aria-label="Fotos da clínica">
+    <div class="track">
+      <div class="group">
+        <div class="card ph"><span>Foto · recepção</span></div>
+        <div class="card ph"><span>Foto · sala de atendimento</span></div>
+        <div class="card ph"><span>Foto · detalhes</span></div>
+        <div class="card ph"><span>Foto · ambiente</span></div>
+        <div class="card ph"><span>Foto · cuidado</span></div>
+        <div class="card ph"><span>Foto · bem-estar</span></div>
+      </div>
+      <div class="group" aria-hidden="true">
+        <div class="card ph"><span>Foto · recepção</span></div>
+        <div class="card ph"><span>Foto · sala de atendimento</span></div>
+        <div class="card ph"><span>Foto · detalhes</span></div>
+        <div class="card ph"><span>Foto · ambiente</span></div>
+        <div class="card ph"><span>Foto · cuidado</span></div>
+        <div class="card ph"><span>Foto · bem-estar</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="duo rev" aria-labelledby="t-dra">
   <div class="wrap duo-grid">
-    <div class="duo-img"><img src="img/dra-fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1121" loading="lazy" decoding="async"></div>
-    <div class="duo-txt">
+    <div class="duo-img mask plx"><img src="img/dra-fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1121" loading="lazy" decoding="async"></div>
+    <div class="duo-txt rv">
       <h2 id="t-dra">Olhar individual para a sua beleza</h2>
       <p>A Dra. Fernanda Agostini promove beleza com naturalidade e saúde, respeitando a individualidade de cada paciente.</p>
+      <!-- PREENCHER com as informações enviadas pela Dra. Fernanda -->
+      <div class="fold">
+        <div class="fi"><button type="button" aria-expanded="false">Formação<i aria-hidden="true"></i></button><div class="fb"><div><p class="todo">[Graduação e pós-graduações]</p></div></div></div>
+        <div class="fi"><button type="button" aria-expanded="false">Especializações<i aria-hidden="true"></i></button><div class="fb"><div><p class="todo">[Especializações comprovadas]</p></div></div></div>
+        <div class="fi"><button type="button" aria-expanded="false">Mentoria<i aria-hidden="true"></i></button><div class="fb"><div><p class="todo">[Atuação como mentora]</p></div></div></div>
+      </div>
       <a class="arrow" href="a-doutora/">Conheça a doutora <svg viewBox="0 0 26 10" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 5h25M21 1l4 4-4 4"/></svg></a>
     </div>
   </div>
