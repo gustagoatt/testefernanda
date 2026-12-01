@@ -548,3 +548,7 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 .mq-btn.next{right:clamp(8px,2vw,24px)}
 .mq-btn:hover{opacity:1;background:rgba(247,245,240,.85)}
 .mq-btn:focus-visible{opacity:1;outline:1px solid var(--bronze);outline-offset:2px}
+.hgrid .hcta{margin-top:26px;min-height:52px;padding:0 34px}
+@media (max-width:899px){.hgrid .hcta{margin-bottom:8px}}
+@media (min-width:900px){.hgrid .hcta{margin:28px 0 0;align-self:end;justify-self:end}}
+.hgrid .hcta{white-space:nowrap}@media (min-width:900px) and (max-width:1199px){.hgrid .hcta{padding:0 22px;letter-spacing:.18em}}
