@@ -15,19 +15,19 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Manrope",system-ui,sans-serif;font-weight:300;color:#F3EEE7;background:#2A2522;-webkit-font-smoothing:antialiased}
-.page{position:relative;min-height:100svh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
-.media{position:relative;flex:1;min-height:430px;overflow:hidden}
+.page{position:relative;min-height:100svh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .bg{position:absolute;inset:0;z-index:0}
-.bg img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:grayscale(.35) brightness(.92);transform:scale(1.06);transition:transform 2.4s cubic-bezier(.22,.7,.2,1)}
+.bg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(.35) brightness(.92);transform:scale(1.06);transition:transform 2.4s cubic-bezier(.22,.7,.2,1)}
 .loaded .bg img{transform:scale(1)}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,37,34,.85) 0%,rgba(42,37,34,0) 22%,rgba(42,37,34,0) 50%,rgba(42,37,34,.6) 74%,rgba(42,37,34,.92) 100%)}
-.top{position:relative;z-index:1;text-align:center;padding:52px 28px 30px;background:#2A2522}
-.mark{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;border:1px solid rgba(243,238,231,.35);display:grid;place-items:center;background:rgba(42,37,34,.45)}
-.mark svg{width:34px;height:34px}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,37,34,.35) 0%,rgba(42,37,34,0) 14%)}
+.content{position:relative;z-index:1;padding:140px 24px calc(36px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(42,37,34,0) 0,rgba(42,37,34,.78) 140px,rgba(42,37,34,.94) 100%)}
+.top{text-align:center;margin-bottom:28px}
+.mark{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;border:1px solid rgba(243,238,231,.35);display:grid;place-items:center;background:rgba(42,37,34,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mark svg{width:26px;height:26px}
 small{display:block;font-size:9px;letter-spacing:.6em;color:#C9B49A;padding-left:.6em}
 h1{font-family:"Gilda Display",serif;font-weight:300;font-size:clamp(20px,6vw,30px);white-space:nowrap;letter-spacing:.14em;-webkit-text-stroke:.005em currentColor;margin:8px 0 0;padding-left:.18em}
-.tag{margin-top:12px;-webkit-text-stroke:.005em currentColor;font-family:"Gilda Display",serif;font-style:italic;font-size:21px;color:#E3D9CC}
-.actions{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 24px calc(36px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.tag{margin:10px 0 0;-webkit-text-stroke:.005em currentColor;font-family:"Gilda Display",serif;font-style:italic;font-size:21px;color:#E3D9CC}
+.actions{display:grid;gap:12px}
 .actions a{display:flex;align-items:center;justify-content:center;min-height:60px;text-decoration:none;font-size:12px;letter-spacing:.26em;text-transform:uppercase;transition:background .4s,color .4s}
 .a1{background:#F3EEE7;color:#252321;border:1px solid #F3EEE7}
 .a1:hover{background:transparent;color:#F3EEE7}
@@ -43,19 +43,19 @@ h1{font-family:"Gilda Display",serif;font-weight:300;font-size:clamp(20px,6vw,30
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C899"/><stop offset=".5" stop-color="#B08A55"/><stop offset="1" stop-color="#D3B47E"/></linearGradient></defs></svg>
 <main class="page">
-  <div class="top in">
-    <div class="mark"><svg viewBox="0 0 362 362" aria-hidden="true"><g fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="square"><path d="M10 352V12H216"/><path d="M10 217H125"/><path d="M102 352V45L353 350H295L143 153V170"/></g></svg></div>
-    <small>CLÍNICA</small>
-    <h1>FERNANDA AGOSTINI</h1>
-    <p class="tag">Sua melhor versão é ser você.</p>
-  </div>
-  <div class="media">
   <div class="bg"><img src="../img/dra-fernanda-agostini.jpg" alt="Dra. Fernanda Agostini" width="1000" height="1121" fetchpriority="high"></div>
-  <div class="actions in">
-    <a class="a1" id="wa" href="https://wa.me/5566996014364?text=Olá%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20experiência." target="_blank" rel="noopener">Agendar consulta</a>
-    <a class="a2" href="../">Visite o nosso site</a>
-    <p class="foot">Primavera do Leste — MT</p>
-  </div>
+  <div class="content">
+    <div class="top in">
+      <div class="mark"><svg viewBox="0 0 362 362" aria-hidden="true"><g fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="square"><path d="M10 352V12H216"/><path d="M10 217H125"/><path d="M102 352V45L353 350H295L143 153V170"/></g></svg></div>
+      <small>CLÍNICA</small>
+      <h1>FERNANDA AGOSTINI</h1>
+      <p class="tag">Sua melhor versão é ser você.</p>
+    </div>
+    <div class="actions in">
+      <a class="a1" id="wa" href="https://wa.me/5566996014364?text=Olá%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20experiência." target="_blank" rel="noopener">Agendar consulta</a>
+      <a class="a2" href="../">Visite o nosso site</a>
+      <p class="foot">Primavera do Leste — MT</p>
+    </div>
   </div>
 </main>
 <script>requestAnimationFrame(function(){document.body.classList.add("loaded")});</script>
