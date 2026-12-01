@@ -29,22 +29,22 @@ h1{font-family:"Gilda Display",serif;font-weight:400;font-size:26px;line-height:
 .ig{display:grid;place-items:center;width:44px;height:44px;margin:14px 0 0;color:#F3EEE7;opacity:.85;transition:opacity .3s}
 .ig:hover{opacity:1}
 .ig svg{width:24px;height:24px}
-.actions{width:100%;display:grid;gap:16px;margin-top:clamp(22px,4vh,40px)}
-.actions a{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;padding:0 76px;border-radius:999px;background:rgba(66,50,44,.96);color:#fff;text-decoration:none;font-size:16.5px;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .3s,background .3s}
+.actions{width:88%;max-width:380px;display:grid;gap:12px;margin-top:clamp(22px,4vh,40px)}
+.actions a{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 60px;border-radius:999px;background:rgba(66,50,44,.94);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .3s,background .3s}
 .actions a:hover{background:#4A3830;transform:translateY(-1px)}
 .actions a:active{transform:scale(.99)}
-.ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
-.ico svg{width:22px;height:22px}
+.ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.ico svg{width:17px;height:17px}
 .ico.ring{border:1px solid rgba(226,200,153,.45)}
-.word{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
-.word small{font-size:5.5px;letter-spacing:.5em;color:#C9B49A;margin-bottom:3px}
-.word b{font-family:"Gilda Display",serif;font-weight:400;font-size:9px;line-height:1.25;letter-spacing:.16em;color:#E2C899}
+.word{position:absolute;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
+.word small{font-size:4.5px;letter-spacing:.5em;color:#C9B49A;margin-bottom:3px}
+.word b{font-family:"Gilda Display",serif;font-weight:400;font-size:7.5px;line-height:1.25;letter-spacing:.16em;color:#E2C899}
 .foot{margin-top:auto;padding-top:40px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,231,.75)}
 .in{opacity:0;transform:translateY(10px);transition:opacity 1s ease .15s,transform 1s ease .15s}
 .in.d2{transition-delay:.35s}
 .loaded .in{opacity:1;transform:none}
 :focus-visible{outline:1px solid #E2C899;outline-offset:4px}
-@media (max-width:360px){.actions a{padding:0 64px;font-size:15.5px}.word{display:none}}
+@media (max-width:360px){.actions a{padding:0 54px;font-size:13.5px}.word{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.in{opacity:1;transform:none}}
 </style>
 </head>
