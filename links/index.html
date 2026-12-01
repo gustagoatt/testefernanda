@@ -18,19 +18,19 @@ html,body{margin:0;min-height:100%}
 body{font-family:"Manrope",system-ui,sans-serif;font-weight:400;color:#F3EEE7;background:#3E302A;-webkit-font-smoothing:antialiased}
 .bg{position:fixed;inset:0;z-index:0}
 .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.bg::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(120% 60% at 50% 0%,rgba(110,86,74,.55) 0%,rgba(62,48,42,0) 60%),
-  linear-gradient(180deg,rgba(62,48,42,.96) 0%,rgba(62,48,42,.9) 30%,rgba(62,48,42,.35) 50%,rgba(62,48,42,.1) 70%,rgba(30,24,21,.45) 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(30,24,21,.12)}
+.band{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;padding-bottom:26px}
+.band::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:100vw;top:-100vh;bottom:0;background:radial-gradient(70% 50% at 50% 100%,rgba(122,96,82,.35),rgba(62,48,42,0) 70%),#3E302A}
 .page{position:relative;z-index:1;min-height:100svh;max-width:580px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
-.avatar{width:128px;height:128px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(243,238,231,.25),0 10px 30px rgba(0,0,0,.25)}
+.avatar{width:120px;height:120px;border-radius:50%;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 h1{font-family:"Gilda Display",serif;font-weight:400;font-size:26px;line-height:1.2;margin:22px 0 6px;letter-spacing:.01em}
 .tag{margin:0;font-size:15px;color:#E3D9CC}
 .ig{display:grid;place-items:center;width:44px;height:44px;margin:14px 0 0;color:#F3EEE7;opacity:.85;transition:opacity .3s}
 .ig:hover{opacity:1}
 .ig svg{width:24px;height:24px}
-.actions{width:88%;max-width:380px;display:grid;gap:12px;margin-top:clamp(22px,4vh,40px)}
-.actions a{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 60px;border-radius:999px;background:rgba(66,50,44,.94);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .3s,background .3s}
+.actions{width:88%;max-width:380px;display:grid;gap:12px;margin-top:clamp(28px,5vh,48px)}
+.actions a{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 60px;border-radius:999px;background:rgba(66,50,44,.94);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.02em;transition:transform .3s,background .3s}
 .actions a:hover{background:#4A3830;transform:translateY(-1px)}
 .actions a:active{transform:scale(.99)}
 .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
@@ -52,15 +52,16 @@ h1{font-family:"Gilda Display",serif;font-weight:400;font-size:26px;line-height:
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C899"/><stop offset=".5" stop-color="#B08A55"/><stop offset="1" stop-color="#D3B47E"/></linearGradient></defs></svg>
 <div class="bg" aria-hidden="true"><img src="../img/links-fundo.webp" alt="" width="1079" height="1920"></div>
 <main class="page">
+  <div class="band">
   <div class="avatar in"><img src="../img/links-perfil.webp" alt="Dra. Fernanda Agostini" width="480" height="480"></div>
   <h1 class="in">Clínica Fernanda Agostini</h1>
   <p class="tag in">Sua melhor versão é ser você.</p>
   <a class="ig in" href="https://www.instagram.com/clinicafernandaagostini/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></a>
+  </div>
   <div class="actions in d2">
     <a id="wa" href="https://wa.me/5566996014364?text=Olá%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20experiência." target="_blank" rel="noopener"><span class="ico ring" aria-hidden="true"><svg viewBox="0 0 362 362" aria-hidden="true"><g fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="square"><path d="M10 352V12H216"/><path d="M10 217H125"/><path d="M102 352V45L353 350H295L143 153V170"/></g></svg></span>Agendar consulta</a>
     <a href="../"><span class="word" aria-hidden="true"><small>CLÍNICA</small><b>FERNANDA</b><b>AGOSTINI</b></span>Visite o nosso site</a>
   </div>
-  <p class="foot">Primavera do Leste — MT</p>
 </main>
 <script>requestAnimationFrame(function(){document.body.classList.add("loaded")});</script>
 </body>
