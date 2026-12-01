@@ -534,12 +534,5 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 .chap-list svg{color:var(--bronze)}
 .arch img{filter:none}
 
-/* faixa da clínica em marrom + respiro topo → procedimentos */
-.strip{background:var(--cta);color:var(--on-dark);padding:clamp(64px,9vw,112px) 0}
-.strip-head h2{color:var(--on-dark)}
-.strip-head .arrow{color:#D9C3A0}
-.strip-head .arrow:hover{color:var(--on-dark)}
-.strip .card.ph{background:#6B5242;border-color:rgba(243,238,231,.18)}
-.strip .card.ph::before{border-color:rgba(243,238,231,.22)}
-.strip .card.ph span{color:#D9C3A0}
+/* respiro topo → procedimentos */
 @media (max-width:899px){.hero2{padding-bottom:16px}.chap{padding-top:56px}}
