@@ -35,22 +35,49 @@ document.addEventListener("click", function(e){
 });
 
 
-/* formulário de contato: abre o WhatsApp com a mensagem pronta */
-var cf = $("#contactForm");
-if (cf) cf.addEventListener("submit", function(e){
-  e.preventDefault();
-  var v = function(n){ return (cf.elements[n].value || "").trim(); };
-  var err = $("#cErr");
-  if (!v("nome") || !v("msg")) { err.hidden = false; (v("nome") ? cf.elements.msg : cf.elements.nome).focus(); return; }
-  err.hidden = true;
-  var t = "Olá! Meu nome é " + v("nome") + ".";
-  if (v("email")) t += "\nE-mail: " + v("email");
-  if (v("whats")) t += "\nWhatsApp: " + v("whats");
-  t += "\n\n" + v("msg");
-  if (window.fbq) fbq("track", "Contact");
-  if (window.gtag) gtag("event", "form_whatsapp");
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank", "noopener");
-});
+/* contato: monte sua mensagem */
+var bd = $("#builder");
+if (bd) (function(){
+  var tabs = $$("#builder [role=tab]"), objs = $$("#builder .obj");
+  var nameEl = $("#pName"), txt = $("#pText"), cnt = $("#pCount"), send = $("#pSend");
+  function sel(t){
+    tabs.forEach(function(b){ var on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  }
+  tabs.forEach(function(b, i){
+    b.addEventListener("click", function(){ sel(b); });
+    b.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; sel(n); n.focus();
+    });
+  });
+  function update(){
+    var picked = objs.filter(function(o){ return o.getAttribute("aria-pressed") === "true"; });
+    var face = [], body = [], unsure = false;
+    picked.forEach(function(o){
+      var v = o.getAttribute("data-v");
+      if (!v) { unsure = true; return; }
+      (o.closest("#pn-corpo") ? body : face).push(v.toLowerCase());
+    });
+    var nm = (nameEl.value || "").trim();
+    var t = "Olá! " + (nm ? "Meu nome é " + nm + ". " : "") + "Vim pelo site e gostaria de agendar uma avaliação.";
+    var items = face.concat(body);
+    if (items.length) t += " Tenho interesse em: " + joinPt(items) + ".";
+    if (unsure) t += (items.length ? " Também" : "") + " Gostaria de ajuda para saber por onde começar.";
+    txt.textContent = t;
+    var k = picked.length;
+    cnt.textContent = k ? k + (k > 1 ? " objetivos" : " objetivo") : "Nenhum objetivo";
+    send.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+  }
+  objs.forEach(function(o){ o.addEventListener("click", function(){
+    o.setAttribute("aria-pressed", o.getAttribute("aria-pressed") === "true" ? "false" : "true"); update(); }); });
+  nameEl.addEventListener("input", update);
+  send.addEventListener("click", function(){
+    if (window.fbq) fbq("track", "Contact");
+    if (window.gtag) gtag("event", "whatsapp_builder");
+  });
+  update();
+})();
 
 requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
 
