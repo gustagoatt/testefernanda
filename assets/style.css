@@ -567,3 +567,14 @@ em,.hgrid .hr,.bhead h1 em{color:var(--bronze)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tabs button{padding:12px 22px}
 @media (max-width:420px){.tabs button{padding:11px 16px;letter-spacing:.16em}}
+
+/* procedimentos no celular: mais respiro e hierarquia */
+@media (max-width:899px){
+  .chap h2{font-size:36px;margin-bottom:32px}
+  .chap-list a{gap:0 28px;padding:28px 0}
+  .chap-list .nm{font-size:23px;line-height:1.25;letter-spacing:.005em;text-wrap:balance}
+  .chap-list .ds{margin-top:10px;font-size:13.5px;line-height:1.6}
+  .chap-list svg{width:22px;height:9px;opacity:.85}
+}
+.hk{text-wrap:balance}
+.chap-list .ds{text-wrap:pretty}
