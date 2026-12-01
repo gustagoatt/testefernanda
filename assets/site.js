@@ -95,6 +95,78 @@ if (bd) (function(){
   update();
 })();
 
+/* fotos da clínica: clicar para ampliar */
+(function(){
+  var sets = [];
+  var g = $$(".gal img, .gal video"); if (g.length) sets.push(g);
+  var grp = $(".marquee .group"); if (grp) sets.push(Array.prototype.slice.call(grp.querySelectorAll(".card")));
+  if (!sets.length) return;
+  var box = document.createElement("div");
+  box.className = "lb"; box.hidden = true;
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Fotos da clínica");
+  box.innerHTML = '<div class="lb-stage"></div>' +
+    '<button type="button" class="lb-x" aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17" stroke="currentColor" stroke-width="1.2"/></svg></button>' +
+    '<button type="button" class="lb-p" aria-label="Foto anterior"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M9 1 1 9l8 8"/></svg></button>' +
+    '<button type="button" class="lb-n" aria-label="Próxima foto"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 1l8 8-8 8"/></svg></button>' +
+    '<p class="lb-c" aria-live="polite"></p>';
+  document.body.appendChild(box);
+  var stage = $(".lb-stage", box), cap = $(".lb-c", box), list = [], idx = 0, back = null;
+  function show(i){
+    idx = (i + list.length) % list.length;
+    var src = list[idx], el;
+    if (src.tagName === "VIDEO"){
+      el = document.createElement("video");
+      el.src = src.currentSrc || src.src; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.muted = true;
+    } else {
+      el = document.createElement("img"); el.src = src.currentSrc || src.src; el.alt = src.alt || "";
+    }
+    stage.innerHTML = ""; stage.appendChild(el);
+    cap.textContent = (idx + 1) + " / " + list.length;
+  }
+  function open(set, i, from){
+    list = set; back = from; box.hidden = false; document.documentElement.classList.add("lb-on");
+    show(i); $(".lb-x", box).focus();
+  }
+  function close(){
+    box.hidden = true; stage.innerHTML = ""; document.documentElement.classList.remove("lb-on");
+    if (back) back.focus({preventScroll:true});
+  }
+  $(".lb-x", box).addEventListener("click", close);
+  $(".lb-p", box).addEventListener("click", function(){ show(idx - 1); });
+  $(".lb-n", box).addEventListener("click", function(){ show(idx + 1); });
+  box.addEventListener("click", function(e){ if (e.target === box || e.target === stage) close(); });
+  document.addEventListener("keydown", function(e){
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "Tab"){
+      var f = $$("button", box), a = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(a + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  });
+  var sx = 0;
+  box.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  box.addEventListener("touchend", function(e){
+    var d = e.changedTouches[0].clientX - sx;
+    if (Math.abs(d) > 50) show(idx + (d < 0 ? 1 : -1));
+  }, {passive:true});
+  /* liga os cliques (na faixa que corre, ignora quando a pessoa arrastou) */
+  sets.forEach(function(set){
+    var inMq = !!set[0].closest(".marquee");
+    var targets = inMq ? $$(".marquee .card") : set;
+    targets.forEach(function(t, k){
+      var i = k % set.length, px = 0;
+      t.setAttribute("tabindex", t.closest("[aria-hidden=true]") ? "-1" : "0");
+      t.setAttribute("role", "button");
+      if (!t.getAttribute("aria-label")) t.setAttribute("aria-label", "Ampliar: " + (t.alt || "vídeo da clínica"));
+      t.addEventListener("pointerdown", function(e){ px = e.clientX; });
+      t.addEventListener("click", function(e){ if (Math.abs(e.clientX - px) > 8) return; open(set, i, t); });
+      t.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); open(set, i, t); } });
+    });
+  });
+})();
+
 requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
 
 /* menu */
