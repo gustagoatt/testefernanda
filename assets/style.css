@@ -2,7 +2,7 @@
 :root{
   --off:#F7F5F0; --sand:#EDE6DC; --sand-2:#E3D9CC; --taupe:#B6A18C; --brown:#685649;
   --ink:#252321; --ink-2:#6A625B; --line:#E0D7CB; --on-dark:#F3EEE7; --on-dark-2:#B5AA9E;
-  --serif:"Gilda Display","Times New Roman",serif; --sans:"Albert Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Gilda Display","Times New Roman",serif; --sans:"Manrope",system-ui,-apple-system,sans-serif;
   --pad:clamp(22px,6vw,64px); --max:1200px; --sec:clamp(80px,11vw,136px); --ease:cubic-bezier(.22,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
